@@ -1,0 +1,1 @@
+export const CUSTOMIZATION_FEE_TND = 10;

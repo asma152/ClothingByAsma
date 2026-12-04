@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  font-size: 16px;
+  --background: #F5F2ED;
+  --foreground: #191919;
+  --brand-forest: #23352E;
+  --brand-terracotta: #A34030;
 }
 
 @theme inline {
@@ -12,15 +15,173 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+::selection {
+  background: var(--brand-forest);
+  color: var(--background);
+}
+
+@keyframes photo-in {
+  from { opacity: 0; transform: scale(0.985); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes campaign-copy-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lightbox-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes brand-marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes wordmark-reveal {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes wordmark-dot-arrive {
+  0% { opacity: 0; transform: scale(0.3) rotate(-35deg); }
+  70% { opacity: 1; transform: scale(1.25) rotate(8deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+.brand-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  transform-origin: left center;
+  animation: wordmark-reveal 650ms cubic-bezier(0.2, 0.75, 0.25, 1) backwards;
+}
+
+.campaign-reveal {
+  animation: campaign-copy-in 700ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.campaign-photo {
+  animation: photo-in 900ms ease-out both;
+  animation-delay: 100ms;
+}
+
+.brand-wordmark__seal {
+  transition: border-color 200ms ease, background-color 200ms ease, transform 200ms ease;
+}
+
+.brand-wordmark:hover .brand-wordmark__seal {
+  transform: rotate(-5deg);
+  border-color: var(--brand-forest);
+}
+
+.brand-wordmark__line {
+  display: block;
+  transition: transform 250ms ease;
+}
+
+.brand-wordmark__line:nth-child(2) {
+  animation: wordmark-reveal 650ms 100ms cubic-bezier(0.2, 0.75, 0.25, 1) backwards;
+}
+
+.brand-wordmark__dot {
+  display: inline-block;
+  transform-origin: center;
+  transition: transform 250ms ease;
+  animation: wordmark-dot-arrive 650ms 260ms cubic-bezier(0.2, 0.75, 0.25, 1) backwards;
+}
+
+.brand-wordmark:hover .brand-wordmark__line:first-child {
+  transform: translateX(2px);
+}
+
+.brand-wordmark:hover .brand-wordmark__line:nth-child(2) {
+  transform: translateX(2px);
+}
+
+.brand-wordmark:hover .brand-wordmark__dot {
+  transform: scale(1.25);
+}
+
+.brand-marquee {
+  overflow: hidden;
+}
+
+.brand-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: brand-marquee-scroll 32s linear infinite;
+}
+
+.brand-marquee:hover .brand-marquee__track,
+.brand-marquee:focus-within .brand-marquee__track {
+  animation-play-state: paused;
+}
+
+.brand-marquee__group {
+  display: flex;
+  flex: none;
+}
+
+.brand-marquee__item {
+  width: clamp(240px, 25vw, 400px);
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-wordmark,
+  .brand-wordmark__seal,
+  .brand-wordmark__line:nth-child(2),
+  .brand-wordmark__dot {
+    animation: none;
+    transition: none;
+  }
+
+  .brand-wordmark__line {
+    transition: none;
+  }
+
+  .campaign-reveal,
+  .campaign-photo {
+    animation: none;
+  }
+
+  .brand-wordmark:hover .brand-wordmark__line:first-child,
+  .brand-wordmark:hover .brand-wordmark__line:nth-child(2),
+  .brand-wordmark:hover .brand-wordmark__seal,
+  .brand-wordmark:hover .brand-wordmark__dot {
+    transform: none;
+  }
+
+  .brand-marquee__track {
+    width: 100%;
+    animation: none;
+  }
+
+  .brand-marquee__group {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .brand-marquee__group[aria-hidden="true"] {
+    display: none;
+  }
+
+  .brand-marquee__item {
+    width: auto;
+    min-width: 0;
+    border-bottom: 1px solid rgb(25 25 25 / 10%);
+    padding-inline: 0.75rem;
+  }
 }
